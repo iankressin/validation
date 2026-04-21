@@ -8,6 +8,10 @@ export interface ReceiptLog {
   address: HexString;
   topics: HexString[];
   data: HexString;
+  // Optional fields passed through by JSON-RPC; unused by trie encoding but
+  // retained on the type so callers don't need to narrow.
+  logIndex?: HexString | number;
+  transactionHash?: HexString;
 }
 
 export interface RpcReceipt {
